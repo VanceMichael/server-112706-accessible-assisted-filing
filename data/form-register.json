@@ -1,0 +1,195 @@
+{
+  "sets": {
+    "表单版本": [
+      {
+        "id": "V1",
+        "facts": {
+          "opens": "2027-03-01",
+          "lastSubmitAt": "2027-04-10T10:00:00Z",
+          "fields": {
+            "requester": {
+              "semantic": "owner-identity",
+              "purpose": "contact",
+              "visibility": "applicant",
+              "confirm": true
+            },
+            "mailTo": {
+              "semantic": "preferred-address",
+              "purpose": "paper-reply",
+              "visibility": "applicant",
+              "confirm": true
+            },
+            "proxyContact": {
+              "semantic": "optional-helper",
+              "purpose": "accommodation",
+              "visibility": "applicant",
+              "confirm": false
+            },
+            "deskNote": {
+              "semantic": "internal-routing",
+              "purpose": "routing",
+              "visibility": "staff",
+              "confirm": false
+            }
+          }
+        }
+      },
+      {
+        "id": "V2",
+        "facts": {
+          "opens": "2027-04-06",
+          "lastSubmitAt": null,
+          "fields": {
+            "contactName": {
+              "semantic": "owner-identity",
+              "purpose": "contact",
+              "visibility": "applicant",
+              "confirm": true
+            },
+            "replyAddress": {
+              "semantic": "preferred-address",
+              "purpose": "paper-reply",
+              "visibility": "applicant",
+              "confirm": true
+            },
+            "proxyContact": {
+              "semantic": "authorized-helper",
+              "purpose": "active-consent",
+              "visibility": "applicant",
+              "confirm": true
+            },
+            "deskNote": {
+              "semantic": "internal-routing",
+              "purpose": "routing",
+              "visibility": "staff",
+              "confirm": false
+            }
+          }
+        }
+      }
+    ],
+    "协助授权": [
+      {
+        "id": "A-91",
+        "facts": {
+          "applicant": "U-8",
+          "editingStaff": "operator-11",
+          "scope": [
+            "requester",
+            "mailTo",
+            "proxyContact"
+          ],
+          "from": "2027-04-08T09:00:00Z",
+          "until": "2027-04-08T09:50:00Z"
+        }
+      },
+      {
+        "id": "A-92",
+        "facts": {
+          "applicant": "U-21",
+          "editingStaff": "operator-17",
+          "scope": [
+            "requester",
+            "mailTo"
+          ],
+          "from": "2027-04-09T11:00:00Z",
+          "until": "2027-04-09T11:15:00Z"
+        }
+      }
+    ],
+    "跨渠道人机记录": [
+      {
+        "id": "X1",
+        "facts": {
+          "case": "J-7",
+          "applicant": "U-8",
+          "channel": "phone-desk",
+          "authorization": "A-91",
+          "version": "V1",
+          "revision": 4,
+          "kind": "readback",
+          "at": "2027-04-08T09:20:00Z",
+          "values": {
+            "requester": "示例人甲",
+            "mailTo": "示例路一号",
+            "proxyContact": null
+          }
+        }
+      },
+      {
+        "id": "X2",
+        "facts": {
+          "case": "J-7",
+          "applicant": "U-8",
+          "channel": "web",
+          "version": "V1",
+          "revision": 5,
+          "kind": "edit",
+          "at": "2027-04-08T09:21:00Z",
+          "field": "mailTo",
+          "value": "示例路三号"
+        }
+      },
+      {
+        "id": "X3",
+        "facts": {
+          "case": "J-7",
+          "applicant": "U-8",
+          "channel": "independent-call",
+          "version": "V1",
+          "revision": 4,
+          "kind": "confirm",
+          "at": "2027-04-08T09:22:00Z",
+          "ref": "X1"
+        }
+      },
+      {
+        "id": "X4",
+        "facts": {
+          "case": "J-7",
+          "applicant": "U-8",
+          "channel": "web",
+          "version": "V1",
+          "revision": 5,
+          "kind": "revoke-assistance",
+          "at": "2027-04-08T09:23:00Z",
+          "ref": "A-91"
+        }
+      },
+      {
+        "id": "X5",
+        "facts": {
+          "case": "J-7",
+          "applicant": "U-8",
+          "channel": "web",
+          "version": "V2",
+          "revision": 8,
+          "kind": "confirm",
+          "at": "2027-04-10T10:00:01Z",
+          "values": {
+            "contactName": "示例人甲",
+            "replyAddress": "示例路三号",
+            "proxyContact": "拒绝指定"
+          }
+        }
+      },
+      {
+        "id": "X6",
+        "facts": {
+          "case": "J-17",
+          "applicant": "U-21",
+          "channel": "counter",
+          "version": "V1",
+          "revision": 2,
+          "kind": "send",
+          "at": "2027-04-10T09:59:55Z",
+          "values": {
+            "requester": "示例人乙",
+            "mailTo": "样例路六号",
+            "proxyContact": null
+          }
+        }
+      }
+    ]
+  }
+}
